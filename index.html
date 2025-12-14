@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe Coding Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="glyph">vc</div>
+        <div>
+          <div class="eyebrow">micro studio</div>
+          <div class="title">Vibe Coding Lab</div>
+        </div>
+      </div>
+      <div class="clock" id="clock">--:--</div>
+    </header>
+
+    <main class="grid">
+      <section class="vibe-card">
+        <div class="vibe-header">
+          <div>
+            <p class="eyebrow">today's signal</p>
+            <h1 id="vibe-title">Tap Generate</h1>
+          </div>
+          <div class="pill" id="vibe-tag">Idle</div>
+        </div>
+        <p class="vibe-lede" id="vibe-lede">
+          Set your energy, choose a focus, and get a small plan you can actually finish.
+        </p>
+        <div class="meter">
+          <div class="meter-fill" id="vibe-meter"></div>
+        </div>
+        <div class="vibe-meta">
+          <div>
+            <p class="eyebrow">energy</p>
+            <p id="vibe-energy" class="big-num">0</p>
+          </div>
+          <div>
+            <p class="eyebrow">focus</p>
+            <p id="vibe-focus" class="big-num">---</p>
+          </div>
+          <div>
+            <p class="eyebrow">time</p>
+            <p id="vibe-time" class="big-num">15m</p>
+          </div>
+        </div>
+        <div class="sparkline" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <p class="eyebrow">inputs</p>
+          <div class="pill pill-soft">refresh when you shift modes</div>
+        </div>
+
+        <label class="field">
+          <div class="field-top">
+            <span>Energy level</span>
+            <span class="mono" id="energy-value">5</span>
+          </div>
+          <input type="range" min="1" max="10" value="5" id="energy-range">
+        </label>
+
+        <div class="field">
+          <div class="field-top">
+            <span>Focus</span>
+            <span class="mono" id="focus-value">Flow</span>
+          </div>
+          <div class="chip-row" id="focus-chips">
+            <button class="chip active" data-focus="Flow">Flow</button>
+            <button class="chip" data-focus="Shipping">Shipping</button>
+            <button class="chip" data-focus="Maintenance">Maintenance</button>
+            <button class="chip" data-focus="Recharge">Recharge</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <span>Mood</span>
+            <span class="mono" id="mood-value">Curious</span>
+          </div>
+          <div class="chip-row" id="mood-chips">
+            <button class="chip active" data-mood="Curious">Curious</button>
+            <button class="chip" data-mood="Restless">Restless</button>
+            <button class="chip" data-mood="Calm">Calm</button>
+            <button class="chip" data-mood="Bold">Bold</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <div class="field-top">
+            <span>What matters right now?</span>
+            <span class="mono" id="intent-length">0/120</span>
+          </div>
+          <textarea id="intent" rows="3" maxlength="120" placeholder="Write a tiny intention. Example: 'Ship the async form'"></textarea>
+        </label>
+
+        <div class="actions">
+          <button class="primary" id="generate-btn">Generate vibe</button>
+          <button class="ghost" id="save-btn">Pin to stack</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel wide">
+      <div class="panel-header">
+        <p class="eyebrow">micro plan</p>
+        <div class="pill pill-soft" id="plan-duration">~0 min</div>
+      </div>
+      <div class="plan-grid" id="plan-grid"></div>
+    </section>
+
+    <section class="panel wide pinned">
+      <div class="panel-header">
+        <p class="eyebrow">pinned vibes</p>
+        <div class="pill pill-soft">local-only</div>
+      </div>
+      <div class="pin-grid" id="pin-grid">
+        <p class="muted">Nothing pinned yet. Save a plan you like.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
